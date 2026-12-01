@@ -27,7 +27,6 @@ manq=pd.DataFrame({
     "le pourcentage":m["fraude"].value_counts(normalize=True) * 100 })
 print(manq)
 
-
 (m["fraude"].value_counts(normalize=True)*100).plot(kind="bar")
 plt.title("Répartition des fraudes")
 plt.xlabel("Fraude")
@@ -35,6 +34,7 @@ plt.ylabel("pourcentage % ")
 plt.show()
 
 cols=["id_operation","id_client","resultat_enquete"]
+
 x=m.drop(columns=cols+["fraude"])
 y=m["fraude"]
 print("dimension de x :",x.shape)
@@ -192,9 +192,10 @@ print("FP :", fp)
 print("FN :", fn)
 print("VP :", vp)
 
-
+#
 probas = arbre_full.predict_proba(x_val)[:, 1]
 seuils = [0.3, 0.5, 0.7]
+print("arbre_full :")
 for seuil in seuils:
     y_pred_seuil = (probas >= seuil).astype(int)
     vn, fp, fn, vp = confusion_matrix(y_val, y_pred_seuil).ravel()
@@ -207,9 +208,12 @@ for seuil in seuils:
     print("Precision :", round(precision * 100, 2), "%")
     print("Recall :", round(recall * 100, 2), "%")
     print("####################")
+
+   #
    
 probas = arbre3.predict_proba(x_val)[:, 1]
 seuils = [0.3, 0.5, 0.7]
+print("arbre 3:")
 for seuil in seuils:
     y_pred_seuil = (probas >= seuil).astype(int)
     vn, fp, fn, vp = confusion_matrix(y_val, y_pred_seuil).ravel()
