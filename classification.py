@@ -317,7 +317,7 @@ meilleur_arbre = grid_arbre.best_estimator_
 meilleur_arbre.fit(x_train_final, y_train_final)
 y_pred_test = meilleur_arbre.predict(x_test)
 
-from sklearn.base import clone423qwzx
+from sklearn.base import clone
 arbre_validation = clone(grid_arbre.best_estimator_)
 arbre_validation.fit(x_train, y_train)
 y_pred_val_final = arbre_validation.predict(x_val)
